@@ -1075,6 +1075,7 @@
         const visitsCol = collection(db, "visit_logs");
 
         const ADMIN_ACCESS_KEY = "rina2026";
+        const TG_BOT_WORKER_URL = "https://rina-tg-share.pzon784.workers.dev";
         let visitorLogs = [];
         let visitorUnsubscribe = null;
 
@@ -1470,8 +1471,11 @@
             const acc = accounts.find(a => a.id === id);
             if (!acc) return;
 
-            const telegramUser = cleanTelegramUsername(acc.telegram);
             const shareText = buildAccountShareMessage(acc);
+            const firstPhoto = (acc.images && acc.images.length > 0) ? acc.images[0] : "";
+            const resolvedPhotoUrl = firstPhoto
+                ? new URL(firstPhoto, window.location.href).href
+                : "";
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 try {
@@ -1481,9 +1485,28 @@
                 }
             }
 
-            const tgUrl = `https://t.me/${telegramUser}?text=${encodeURIComponent(shareText)}`;
-            window.open(tgUrl, '_blank', 'noopener,noreferrer');
-            showToast('Account Info ကို Copy ကူးပြီး Telegram သို့ ပို့ရန် ဖွင့်လိုက်ပါပြီ', 'success');
+            try {
+                const res = await fetch(TG_BOT_WORKER_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        caption: shareText,
+                        photoUrl: resolvedPhotoUrl
+                    })
+                });
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    showToast('Account Info နဲ့ ပုံကို Telegram Bot မှတစ်ဆင့် ပို့ပြီးပါပြီ', 'success');
+                    return;
+                }
+                throw new Error(data.description || "Bot send failed");
+            } catch (err) {
+                console.error("TG Bot error:", err);
+                const telegramUser = cleanTelegramUsername(acc.telegram);
+                const tgUrl = `https://t.me/${telegramUser}?text=${encodeURIComponent(shareText)}`;
+                window.open(tgUrl, '_blank', 'noopener,noreferrer');
+                showToast('Bot ချိတ်ဆက်မှု စစ်ဆေးရန် လိုအပ်ပါသည်။ TG Chat ကို ဖွင့်ပေးထားပါသည်။', 'info');
+            }
         };
 
         function compressSingleFile(file) {
