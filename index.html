@@ -431,11 +431,18 @@
                         Lucky Wheel ကံစမ်းမဲ လှည့်ရန်
                     </h2>
                     <p class="text-xs sm:text-sm text-gray-400 mt-1">
-                        Admin Panel မှ ထုတ်ပေးထားသော One-Time Spin Code ကို ထည့်သွင်းပြီး Spin လှည့်ပါ
+                        ဘီးကို လှည့်ပြီးနောက် အောက်ဘက်တွင် Spin Code ထည့်၍ လှည့်ယူပါ
                     </p>
                 </div>
 
-                <div class="max-w-md mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <!-- 1. WHEEL IN THE CENTER -->
+                <div class="relative w-72 sm:w-80 h-72 sm:h-80 mx-auto flex items-center justify-center pt-4">
+                    <div class="wheel-pointer"></div>
+                    <canvas id="wheelCanvas" width="320" height="320" class="w-full h-full rounded-full border-4 border-amber-500/60 shadow-2xl coin-glow"></canvas>
+                </div>
+
+                <!-- 2. CODE INPUT & SPIN BUTTON BELOW WHEEL -->
+                <div class="max-w-md mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
                     <div class="relative flex-1">
                         <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-500/70 text-sm"></i>
                         <input type="text" id="userSpinCodeInput" placeholder="Spin Code ထည့်ပါ..." 
@@ -448,11 +455,7 @@
                     </button>
                 </div>
 
-                <div class="relative w-72 sm:w-80 h-72 sm:h-80 mx-auto flex items-center justify-center pt-4">
-                    <div class="wheel-pointer"></div>
-                    <canvas id="wheelCanvas" width="320" height="320" class="w-full h-full rounded-full border-4 border-amber-500/60 shadow-2xl coin-glow"></canvas>
-                </div>
-
+                <!-- 3. PRIZE LABELS ONLY (NO % SHOWN TO USER) -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-left pt-2" id="wheelPrizeLegend"></div>
             </div>
         </section>
@@ -1008,15 +1011,15 @@
                     </form>
                 </div>
 
-                <!-- TAB 2.7: SPIN CODES & WHEEL SETTINGS -->
+                <!-- TAB 2.7: SPIN CODES & DYNAMIC PRIZE MANAGER -->
                 <div id="adminSection-spincodes" class="hidden space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-darkborder pb-3">
                         <div>
                             <h4 class="text-sm font-bold text-amber-400 flex items-center gap-2">
-                                <i class="fa-solid fa-dharmachakra"></i> One-Time Spin Code Generator &amp; Win Chance (%)
+                                <i class="fa-solid fa-dharmachakra"></i> One-Time Spin Code Generator &amp; ဆုကြေး စီမံခန့်ခွဲမှု
                             </h4>
                             <p class="text-xs text-gray-400 mt-0.5">
-                                Admin Panel မှသာ Code ထုတ်ပေးနိုင်ပြီး တစ်ကြိမ်သုံးပြီးလျှင် ထပ်သုံး၍မရပါ
+                                Spin Code ထုတ်ခြင်း၊ ဆုကြေး ပြင်ခြင်း/ထပ်တိုးခြင်း/လျှော့ခြင်း နှင့် % သတ်မှတ်ခြင်းများကို ဤနေရာတွင် ပြုလုပ်နိုင်ပါသည်
                             </p>
                         </div>
                         <button type="button" onclick="generateNewSpinCode()"
@@ -1026,6 +1029,7 @@
                         </button>
                     </div>
 
+                    <!-- Spin Codes Table -->
                     <div class="space-y-2">
                         <h5 class="text-xs font-bold text-amber-300">ထုတ်ပေးထားသော Spin Codes (စုစုပေါင်း: <span id="spinCodeTotalCount">0</span>)</h5>
                         <div class="overflow-x-auto rounded-2xl border border-darkborder bg-darkbg">
@@ -1045,18 +1049,26 @@
                         </div>
                     </div>
 
+                    <!-- Editable Prizes (Add / Edit / Remove + %) -->
                     <div class="space-y-3 border-t border-darkborder pt-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h5 class="text-xs font-bold text-amber-300">ဆုကြေး ၈ မျိုး ပေါက်နိုင်ချေ (%) သတ်မှတ်ရန်</h5>
+                                <h5 class="text-xs font-bold text-amber-300">ဆုကြေးများ ပြင်ရန် / ထပ်တိုးရန် / လျှော့ရန် (ဆုအမည် + %)</h5>
                                 <p class="text-[11px] text-gray-400">လက်ရှိ စုစုပေါင်း %: <span id="wheelTotalProbDisplay" class="text-amber-300 font-bold">100%</span></p>
                             </div>
-                            <button type="button" onclick="savePrizeProbabilities()"
-                                class="px-4 py-2 rounded-xl gold-gradient-btn text-black font-extrabold text-xs cursor-pointer">
-                                <i class="fa-solid fa-floppy-disk mr-1"></i> % သိမ်းမည်
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="addWheelPrizeRow()"
+                                    class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>ဆုအသစ်ထည့်မည်</span>
+                                </button>
+                                <button type="button" onclick="savePrizeProbabilities()"
+                                    class="px-4 py-2 rounded-xl gold-gradient-btn text-black font-extrabold text-xs cursor-pointer">
+                                    <i class="fa-solid fa-floppy-disk mr-1"></i> ဆုနှင့် % သိမ်းမည်
+                                </button>
+                            </div>
                         </div>
-                        <div id="prizeProbInputsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                        <div id="prizeProbInputsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                     </div>
                 </div>
 
@@ -1163,29 +1175,64 @@
         let spinCodesUnsubscribe = null;
         let isWheelSpinning = false;
 
-        const DEFAULT_WHEEL_PRIZES = [
-            { id: 'w-1000', label: '1,000 ကျပ်', chance: 30, color: '#f59e0b', text: '#000000' },
-            { id: 'w-2000', label: '2,000 ကျပ်', chance: 25, color: '#12141d', text: '#f59e0b' },
-            { id: 'w-2500', label: '2,500 ကျပ်', chance: 15, color: '#d97706', text: '#ffffff' },
-            { id: 'w-3000', label: '3,000 ကျပ်', chance: 12, color: '#1a1d2b', text: '#fbbf24' },
-            { id: 'w-5000', label: '5,000 ကျပ်', chance: 8,  color: '#b45309', text: '#ffffff' },
-            { id: 'w-50dia', label: '50 Dia', chance: 5, color: '#0284c7', text: '#ffffff' },
-            { id: 'w-2x', label: '2x (၂ ဆ)', chance: 4, color: '#7c3aed', text: '#ffffff' },
-            { id: 'w-weekly', label: '1 Weekly Pass', chance: 1, color: '#ffd700', text: '#000000' }
+        const WHEEL_PALETTE = [
+            { color: '#f59e0b', text: '#000000' },
+            { color: '#12141d', text: '#f59e0b' },
+            { color: '#d97706', text: '#ffffff' },
+            { color: '#1a1d2b', text: '#fbbf24' },
+            { color: '#b45309', text: '#ffffff' },
+            { color: '#0284c7', text: '#ffffff' },
+            { color: '#7c3aed', text: '#ffffff' },
+            { color: '#ffd700', text: '#000000' }
         ];
 
+        const DEFAULT_WHEEL_PRIZES = [
+            { id: 'w-1000', label: '1,000 ကျပ်', chance: 30 },
+            { id: 'w-2000', label: '2,000 ကျပ်', chance: 25 },
+            { id: 'w-2500', label: '2,500 ကျပ်', chance: 15 },
+            { id: 'w-3000', label: '3,000 ကျပ်', chance: 12 },
+            { id: 'w-5000', label: '5,000 ကျပ်', chance: 8 },
+            { id: 'w-50dia', label: '50 Dia', chance: 5 },
+            { id: 'w-2x', label: '2x (၂ ဆ)', chance: 4 },
+            { id: 'w-weekly', label: '1 Weekly Pass', chance: 1 }
+        ].map((item, idx) => ({
+            ...item,
+            color: WHEEL_PALETTE[idx % WHEEL_PALETTE.length].color,
+            text: WHEEL_PALETTE[idx % WHEEL_PALETTE.length].text
+        }));
+
         let wheelPrizes = DEFAULT_WHEEL_PRIZES.map(p => ({ ...p }));
+        let draftWheelPrizes = DEFAULT_WHEEL_PRIZES.map(p => ({ ...p }));
 
         function normalizeWheelPrizes(raw) {
             if (!raw || !Array.isArray(raw.prizes) || raw.prizes.length === 0) {
                 return DEFAULT_WHEEL_PRIZES.map(p => ({ ...p }));
             }
-            return DEFAULT_WHEEL_PRIZES.map((def, idx) => {
-                const match = raw.prizes.find(item => item && item.id === def.id) || raw.prizes[idx];
-                const numChance = match && match.chance !== undefined ? Number(match.chance) : def.chance;
+            const normalized = [];
+            raw.prizes.forEach((item, idx) => {
+                if (!item) return;
+                const label = String(item.label ?? '').trim();
+                if (!label) return;
+                const numChance = item.chance !== undefined ? Number(item.chance) : 0;
+                const pal = WHEEL_PALETTE[idx % WHEEL_PALETTE.length];
+                normalized.push({
+                    id: String(item.id || `wp-${idx}-${Date.now()}`),
+                    label,
+                    chance: Number.isNaN(numChance) || numChance < 0 ? 0 : numChance,
+                    color: item.color || pal.color,
+                    text: item.text || pal.text
+                });
+            });
+            return normalized.length > 0 ? normalized : DEFAULT_WHEEL_PRIZES.map(p => ({ ...p }));
+        }
+
+        function resetDraftFromWheelPrizes() {
+            draftWheelPrizes = wheelPrizes.map((p, idx) => {
+                const pal = WHEEL_PALETTE[idx % WHEEL_PALETTE.length];
                 return {
-                    ...def,
-                    chance: Number.isNaN(numChance) || numChance < 0 ? 0 : numChance
+                    ...p,
+                    color: p.color || pal.color,
+                    text: p.text || pal.text
                 };
             });
         }
@@ -1194,9 +1241,8 @@
             const legend = document.getElementById('wheelPrizeLegend');
             if (!legend) return;
             legend.innerHTML = wheelPrizes.map(p => `
-                <div class="bg-darkbg/90 border border-darkborder rounded-xl px-2.5 py-2 flex items-center justify-between gap-1.5 text-[11px]">
-                    <span class="font-bold text-gray-200 truncate">${p.label}</span>
-                    <span class="text-amber-400 font-extrabold flex-shrink-0">${p.chance}%</span>
+                <div class="bg-darkbg/90 border border-darkborder rounded-xl px-3 py-2 flex items-center justify-center text-center text-xs">
+                    <span class="font-bold text-amber-300 truncate">${p.label}</span>
                 </div>
             `).join('');
         }
@@ -1205,7 +1251,7 @@
             const canvas = document.getElementById('wheelCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            const numSlices = wheelPrizes.length;
+            const numSlices = Math.max(wheelPrizes.length, 1);
             const sliceAngle = (2 * Math.PI) / numSlices;
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1218,11 +1264,12 @@
             ctx.rotate(currentAngle);
 
             for (let i = 0; i < numSlices; i++) {
+                const slice = wheelPrizes[i] || DEFAULT_WHEEL_PRIZES[i % DEFAULT_WHEEL_PRIZES.length];
                 const startAngle = i * sliceAngle;
                 ctx.beginPath();
                 ctx.moveTo(0, 0);
                 ctx.arc(0, 0, radius, startAngle, startAngle + sliceAngle);
-                ctx.fillStyle = wheelPrizes[i].color;
+                ctx.fillStyle = slice.color;
                 ctx.fill();
                 ctx.lineWidth = 1.5;
                 ctx.strokeStyle = '#232736';
@@ -1231,9 +1278,9 @@
                 ctx.save();
                 ctx.rotate(startAngle + sliceAngle / 2);
                 ctx.textAlign = 'right';
-                ctx.fillStyle = wheelPrizes[i].text;
+                ctx.fillStyle = slice.text;
                 ctx.font = 'bold 12px sans-serif';
-                ctx.fillText(wheelPrizes[i].label, radius - 14, 4);
+                ctx.fillText(slice.label, radius - 14, 4);
                 ctx.restore();
             }
 
@@ -1372,6 +1419,7 @@
                 renderWheelLegend();
                 drawLuckyWheel(0);
                 if (currentAdminUser) {
+                    resetDraftFromWheelPrizes();
                     renderPrizeProbInputs();
                 }
             }, () => {
@@ -1497,11 +1545,23 @@
             }
         };
 
+        function syncWheelDraftFromDom() {
+            draftWheelPrizes.forEach((p) => {
+                const labelEl = document.getElementById(`prize-label-${p.id}`);
+                const probEl = document.getElementById(`prob-${p.id}`);
+                if (labelEl) p.label = labelEl.value;
+                if (probEl) {
+                    const numVal = Number(probEl.value);
+                    p.chance = Number.isNaN(numVal) || numVal < 0 ? 0 : numVal;
+                }
+            });
+        }
+
         function updateTotalProbDisplay() {
             const disp = document.getElementById('wheelTotalProbDisplay');
             if (!disp) return;
             let sum = 0;
-            wheelPrizes.forEach(p => {
+            draftWheelPrizes.forEach(p => {
                 const el = document.getElementById(`prob-${p.id}`);
                 const val = el ? Number(el.value) : Number(p.chance);
                 sum += Number.isNaN(val) || val < 0 ? 0 : val;
@@ -1512,19 +1572,51 @@
         function renderPrizeProbInputs() {
             const grid = document.getElementById('prizeProbInputsGrid');
             if (!grid) return;
-            grid.innerHTML = wheelPrizes.map(p => `
-                <div class="bg-darkbg border border-darkborder rounded-xl p-2.5 space-y-1">
-                    <p class="text-[11px] font-bold text-gray-300 truncate">${p.label}</p>
-                    <div class="flex items-center gap-1">
+            grid.innerHTML = draftWheelPrizes.map(p => `
+                <div class="bg-darkbg border border-darkborder rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <input type="text" id="prize-label-${p.id}" value="${String(p.label).replace(/"/g, '&quot;')}" placeholder="ဆုအမည်"
+                            class="flex-1 min-w-0 bg-darkinput border border-darkborder focus:border-amber-500 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none">
+                        <button type="button" onclick="removeWheelPrizeRow('${p.id}')" title="ဆုဖျက်ရန်"
+                            class="px-2 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 text-xs cursor-pointer flex-shrink-0">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] text-gray-400">Chance:</span>
                         <input type="number" id="prob-${p.id}" value="${p.chance}" min="0" max="100" step="0.5"
                             oninput="updateWheelProbSum()"
-                            class="w-full bg-darkinput border border-darkborder rounded px-2 py-1 text-xs text-amber-300 font-bold focus:outline-none">
-                        <span class="text-[10px] text-gray-400">%</span>
+                            class="w-full bg-darkinput border border-darkborder rounded-lg px-2.5 py-1 text-xs text-amber-300 font-bold focus:outline-none">
+                        <span class="text-[11px] font-bold text-gray-400">%</span>
                     </div>
                 </div>
             `).join('');
             updateTotalProbDisplay();
         }
+
+        window.addWheelPrizeRow = function() {
+            syncWheelDraftFromDom();
+            const nextIdx = draftWheelPrizes.length;
+            const pal = WHEEL_PALETTE[nextIdx % WHEEL_PALETTE.length];
+            draftWheelPrizes.push({
+                id: 'wp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+                label: '',
+                chance: 5,
+                color: pal.color,
+                text: pal.text
+            });
+            renderPrizeProbInputs();
+        };
+
+        window.removeWheelPrizeRow = function(id) {
+            syncWheelDraftFromDom();
+            if (draftWheelPrizes.length <= 2) {
+                showToast('ဆုကြေး အနည်းဆုံး ၂ မျိုး ရှိရပါမည်', 'error');
+                return;
+            }
+            draftWheelPrizes = draftWheelPrizes.filter(p => p.id !== id);
+            renderPrizeProbInputs();
+        };
 
         window.updateWheelProbSum = function() {
             updateTotalProbDisplay();
@@ -1535,26 +1627,43 @@
                 showToast('Admin Login အရင်ဝင်ပါ', 'error');
                 return;
             }
-            const updated = wheelPrizes.map(p => {
-                const el = document.getElementById(`prob-${p.id}`);
-                const rawVal = el ? Number(el.value) : Number(p.chance);
+            syncWheelDraftFromDom();
+
+            const cleaned = [];
+            draftWheelPrizes.forEach((p, idx) => {
+                const labelVal = String(p.label || '').trim();
+                if (!labelVal) return;
+                const rawVal = Number(p.chance);
                 const cleanVal = Number.isNaN(rawVal) || rawVal < 0 ? 0 : rawVal;
-                return { ...p, chance: cleanVal };
+                const pal = WHEEL_PALETTE[idx % WHEEL_PALETTE.length];
+                cleaned.push({
+                    id: p.id,
+                    label: labelVal,
+                    chance: cleanVal,
+                    color: pal.color,
+                    text: pal.text
+                });
             });
+
+            if (cleaned.length < 2) {
+                showToast('ဆုအမည် ထည့်သွင်းပြီး ဆုကြေး အနည်းဆုံး ၂ မျိုး ရှိရပါမည်', 'error');
+                return;
+            }
 
             try {
                 await setDoc(wheelSettingsDocRef, {
-                    prizes: updated.map(item => ({ id: item.id, chance: item.chance })),
+                    prizes: cleaned.map(item => ({ id: item.id, label: item.label, chance: item.chance })),
                     updatedAt: Date.now()
                 });
-                wheelPrizes = updated;
+                wheelPrizes = cleaned;
+                resetDraftFromWheelPrizes();
+                renderPrizeProbInputs();
                 renderWheelLegend();
                 drawLuckyWheel(0);
-                updateTotalProbDisplay();
-                showToast('ပေါက်နိုင်ချေ (%) များကို သိမ်းဆည်းပြီးပါပြီ', 'success');
+                showToast('ဆုကြေးနှင့် % များကို သိမ်းဆည်းပြီးပါပြီ', 'success');
             } catch (err) {
                 console.error("Save wheel prob error:", err);
-                showToast('% သိမ်းမရပါ။ Firestore Rules စစ်ဆေးပါ', 'error');
+                showToast('သိမ်းမရပါ။ Firestore Rules စစ်ဆေးပါ', 'error');
             }
         };
 
@@ -1874,6 +1983,7 @@
                     renderAdminDiaEditor();
                     resetDraftFromTgData();
                     renderAdminTgEditor();
+                    resetDraftFromWheelPrizes();
                     renderPrizeProbInputs();
                     startSpinCodesSync();
                     startVisitorLogsSync();
@@ -2821,6 +2931,7 @@
                 renderAdminDiaEditor();
                 resetDraftFromTgData();
                 renderAdminTgEditor();
+                resetDraftFromWheelPrizes();
                 renderPrizeProbInputs();
                 startSpinCodesSync();
                 startVisitorLogsSync();
@@ -2909,6 +3020,7 @@
             if (tabName === 'spincodes') {
                 startSpinCodesSync();
                 renderSpinCodesTable();
+                resetDraftFromWheelPrizes();
                 renderPrizeProbInputs();
             }
             if (tabName === 'visitors') {
