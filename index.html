@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="my" class="dark">
 <head>
@@ -635,6 +634,9 @@
                         <button onclick="showAdminTab('add')" id="adminTab-add" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-darkinput text-gray-300 hover:text-white border border-darkborder">
                             <i class="fa-solid fa-plus mr-1.5"></i> Account အသစ်ထည့်မည်
                         </button>
+                        <button onclick="showAdminTab('banners')" id="adminTab-banners" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-darkinput text-gray-300 hover:text-white border border-darkborder">
+                            <i class="fa-solid fa-images mr-1.5"></i> ပုံပြောင်းရန်
+                        </button>
                         <button onclick="showAdminTab('dia')" id="adminTab-dia" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-darkinput text-gray-300 hover:text-white border border-darkborder">
                             <i class="fa-regular fa-gem mr-1.5"></i> Dia ဈေးပြင်ရန်
                         </button>
@@ -778,6 +780,85 @@
                             </button>
                         </div>
                     </form>
+                </div>
+
+                <!-- TAB 2.3: WELCOME BANNERS EDITOR -->
+                <div id="adminSection-banners" class="hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-darkborder pb-3">
+                        <div>
+                            <h4 class="text-sm font-bold text-amber-400 flex items-center gap-2">
+                                <i class="fa-solid fa-images"></i> Welcome စာမျက်နှာ ပုံများပြောင်းရန်
+                            </h4>
+                            <p class="text-xs text-gray-400 mt-0.5">
+                                အစစာမျက်နှာ (Welcome Gateway) ရှိ Card ၃ ခု၏ ပုံများကို upload တင်ပြီး ပြောင်းလဲနိုင်ပါသည်
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                            <button type="button" onclick="resetWelcomeBannersToDefault()"
+                                class="px-3.5 py-2.5 rounded-xl bg-darkinput hover:bg-red-500/15 text-red-300 border border-red-500/35 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>မူလပုံပြန်ထားရန်</span>
+                            </button>
+                            <button type="button" id="saveBannersBtn" onclick="handleSaveWelcomeBanners()"
+                                class="px-5 py-2.5 rounded-xl gold-gradient-btn text-black font-extrabold text-xs shadow-md flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>ပုံများ သိမ်းမည်</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Banner 1: MLBB Accounts -->
+                        <div class="bg-darkbg border border-darkborder rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+                            <div class="space-y-2.5">
+                                <p class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-gamepad"></i> 1. MLBB Account ပုံ
+                                </p>
+                                <div class="w-full h-36 rounded-xl overflow-hidden border border-amber-500/30 bg-darkcard">
+                                    <img id="previewBannerMlbb" src="53129ee050d008e49b174d49e2e488e3.jpg" alt="MLBB Banner Preview" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <label class="cursor-pointer w-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 px-3 py-2 rounded-xl text-xs font-bold text-center transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>ပုံအသစ်ရွေးရန်</span>
+                                <input type="file" accept="image/*" onchange="handleWelcomeBannerFileChange(event, 'mlbb')" class="hidden">
+                            </label>
+                        </div>
+
+                        <!-- Banner 2: MLBB Dia -->
+                        <div class="bg-darkbg border border-darkborder rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+                            <div class="space-y-2.5">
+                                <p class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-gem"></i> 2. MLBB Dia ဈေးနှုန်းပုံ
+                                </p>
+                                <div class="w-full h-36 rounded-xl overflow-hidden border border-amber-500/30 bg-darkcard">
+                                    <img id="previewBannerDia" src="IMG_20261124_210316.jpg?v=3" alt="Dia Banner Preview" class="w-full h-full object-cover object-top">
+                                </div>
+                            </div>
+                            <label class="cursor-pointer w-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 px-3 py-2 rounded-xl text-xs font-bold text-center transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>ပုံအသစ်ရွေးရန်</span>
+                                <input type="file" accept="image/*" onchange="handleWelcomeBannerFileChange(event, 'dia')" class="hidden">
+                            </label>
+                        </div>
+
+                        <!-- Banner 3: Star & TG Premium -->
+                        <div class="bg-darkbg border border-darkborder rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+                            <div class="space-y-2.5">
+                                <p class="text-xs font-extrabold text-sky-300 flex items-center gap-1.5">
+                                    <i class="fa-brands fa-telegram"></i> 3. Star &amp; TG Premium ပုံ
+                                </p>
+                                <div class="w-full h-36 rounded-xl overflow-hidden border border-amber-500/30 bg-darkcard">
+                                    <img id="previewBannerTg" src="Glossy Telegram Cosmic Icons.png" alt="TG Banner Preview" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <label class="cursor-pointer w-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 px-3 py-2 rounded-xl text-xs font-bold text-center transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>ပုံအသစ်ရွေးရန်</span>
+                                <input type="file" accept="image/*" onchange="handleWelcomeBannerFileChange(event, 'tg')" class="hidden">
+                            </label>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- TAB 2.5: DIA PRICE EDITOR -->
@@ -1145,6 +1226,138 @@
             }
         }
 
+        const DEFAULT_WELCOME_BANNERS = {
+            mlbb: "53129ee050d008e49b174d49e2e488e3.jpg",
+            dia: "IMG_20261124_210316.jpg?v=3",
+            tg: "Glossy Telegram Cosmic Icons.png"
+        };
+
+        let welcomeBanners = { ...DEFAULT_WELCOME_BANNERS };
+        let draftWelcomeBanners = { ...DEFAULT_WELCOME_BANNERS };
+        const welcomeBannersDocRef = doc(db, "store_settings", "welcome_banners");
+
+        function applyWelcomeBannersToDom(bannersObj) {
+            const mlbbImg = document.getElementById("mlbbSplashImg");
+            const diaImg = document.getElementById("diaSplashImg");
+            const tgImg = document.getElementById("tgSplashImg");
+
+            if (mlbbImg && bannersObj.mlbb) {
+                delete mlbbImg.dataset.f1;
+                delete mlbbImg.dataset.f2;
+                mlbbImg.src = bannersObj.mlbb;
+            }
+            if (diaImg && bannersObj.dia) {
+                delete diaImg.dataset.f1;
+                delete diaImg.dataset.f2;
+                diaImg.src = bannersObj.dia;
+            }
+            if (tgImg && bannersObj.tg) {
+                delete tgImg.dataset.f1;
+                delete tgImg.dataset.f2;
+                delete tgImg.dataset.f3;
+                tgImg.src = bannersObj.tg;
+            }
+        }
+
+        function renderAdminBannerPreviews() {
+            const pMlbb = document.getElementById("previewBannerMlbb");
+            const pDia = document.getElementById("previewBannerDia");
+            const pTg = document.getElementById("previewBannerTg");
+
+            if (pMlbb) pMlbb.src = draftWelcomeBanners.mlbb || DEFAULT_WELCOME_BANNERS.mlbb;
+            if (pDia) pDia.src = draftWelcomeBanners.dia || DEFAULT_WELCOME_BANNERS.dia;
+            if (pTg) pTg.src = draftWelcomeBanners.tg || DEFAULT_WELCOME_BANNERS.tg;
+        }
+
+        function initWelcomeBannersSync() {
+            onSnapshot(welcomeBannersDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data() || {};
+                    welcomeBanners = {
+                        mlbb: data.mlbb || DEFAULT_WELCOME_BANNERS.mlbb,
+                        dia: data.dia || DEFAULT_WELCOME_BANNERS.dia,
+                        tg: data.tg || DEFAULT_WELCOME_BANNERS.tg
+                    };
+                } else {
+                    welcomeBanners = { ...DEFAULT_WELCOME_BANNERS };
+                }
+                applyWelcomeBannersToDom(welcomeBanners);
+                if (currentAdminUser) {
+                    draftWelcomeBanners = { ...welcomeBanners };
+                    renderAdminBannerPreviews();
+                }
+            }, (error) => {
+                console.error("Welcome banners listener error:", error);
+                applyWelcomeBannersToDom(welcomeBanners);
+            });
+        }
+
+        window.handleWelcomeBannerFileChange = async function(e, key) {
+            const file = e.target.files && e.target.files[0];
+            if (!file || !key) return;
+
+            const compressed = await compressSingleFile(file);
+            e.target.value = "";
+            if (!compressed) {
+                showToast("ပုံကို ဖတ်၍မရပါ", "error");
+                return;
+            }
+
+            if (compressed.length > 900000) {
+                showToast("ပုံ size ကြီးလွန်းနေပါသည်။ ပိုသေးသောပုံ ရွေးပါ။", "error");
+                return;
+            }
+
+            draftWelcomeBanners[key] = compressed;
+            renderAdminBannerPreviews();
+            showToast("Preview ပြောင်းပြီးပါပြီ။ 'ပုံများ သိမ်းမည်' ကို နှိပ်သိမ်းပါ။", "info");
+        };
+
+        window.resetWelcomeBannersToDefault = function() {
+            draftWelcomeBanners = { ...DEFAULT_WELCOME_BANNERS };
+            renderAdminBannerPreviews();
+            showToast("မူလပုံများ ပြန်ထည့်ပြီးပါပြီ။ 'ပုံများ သိမ်းမည်' ကို နှိပ်သိမ်းပါ။", "info");
+        };
+
+        window.handleSaveWelcomeBanners = async function() {
+            if (!currentAdminUser) {
+                showToast("Admin Login အရင်ဝင်ပါ", "error");
+                return;
+            }
+
+            const btn = document.getElementById("saveBannersBtn");
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> သိမ်းဆည်းနေပါသည်...`;
+            }
+
+            const payload = {
+                mlbb: draftWelcomeBanners.mlbb || DEFAULT_WELCOME_BANNERS.mlbb,
+                dia: draftWelcomeBanners.dia || DEFAULT_WELCOME_BANNERS.dia,
+                tg: draftWelcomeBanners.tg || DEFAULT_WELCOME_BANNERS.tg,
+                updatedAt: Date.now()
+            };
+
+            try {
+                await setDoc(welcomeBannersDocRef, payload);
+                welcomeBanners = {
+                    mlbb: payload.mlbb,
+                    dia: payload.dia,
+                    tg: payload.tg
+                };
+                applyWelcomeBannersToDom(welcomeBanners);
+                showToast("Welcome စာမျက်နှာ ပုံများ သိမ်းဆည်းပြီးပါပြီ", "success");
+            } catch (err) {
+                console.error("Save welcome banners error:", err);
+                showToast("ပုံများ သိမ်းမရပါ။ Firestore Rules နှင့် ပုံ size စစ်ဆေးပါ။", "error");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>ပုံများ သိမ်းမည်</span>`;
+                }
+            }
+        };
+
         const DEFAULT_DIA_DATA = {
             bundles: [
                 { id: 'b-weekly-pass', label: 'Weekly Pass', price: 9000 },
@@ -1309,6 +1522,8 @@
                     document.getElementById('adminLoginView').classList.add('hidden');
                     document.getElementById('adminDashboardView').classList.remove('hidden');
                     renderAdminTable();
+                    draftWelcomeBanners = { ...welcomeBanners };
+                    renderAdminBannerPreviews();
                     resetDraftFromDiaData();
                     renderAdminDiaEditor();
                     resetDraftFromTgData();
@@ -1887,8 +2102,10 @@
         window.addEventListener('DOMContentLoaded', () => {
             updateAdminVisibility();
             recordPageVisit();
+            applyWelcomeBannersToDom(welcomeBanners);
             renderDiaPricesView();
             renderTgStarPremiumView();
+            initWelcomeBannersSync();
             initFirestoreSync();
             initDiaPricesSync();
             initTgPricesSync();
@@ -2242,6 +2459,8 @@
                 document.getElementById('adminLoginView').classList.add('hidden');
                 document.getElementById('adminDashboardView').classList.remove('hidden');
                 renderAdminTable();
+                draftWelcomeBanners = { ...welcomeBanners };
+                renderAdminBannerPreviews();
                 resetDraftFromDiaData();
                 renderAdminDiaEditor();
                 resetDraftFromTgData();
@@ -2312,6 +2531,7 @@
 
             document.getElementById('adminSection-list').classList.add('hidden');
             document.getElementById('adminSection-add').classList.add('hidden');
+            document.getElementById('adminSection-banners').classList.add('hidden');
             document.getElementById('adminSection-dia').classList.add('hidden');
             document.getElementById('adminSection-tg').classList.add('hidden');
             document.getElementById('adminSection-visitors').classList.add('hidden');
@@ -2320,6 +2540,10 @@
             document.getElementById(`adminSection-${tabName}`).classList.remove('hidden');
 
             if (tabName === 'list') renderAdminTable();
+            if (tabName === 'banners') {
+                draftWelcomeBanners = { ...welcomeBanners };
+                renderAdminBannerPreviews();
+            }
             if (tabName === 'dia') {
                 resetDraftFromDiaData();
                 renderAdminDiaEditor();
