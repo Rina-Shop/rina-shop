@@ -1444,6 +1444,48 @@
             return `High Rank ${trimmed}`;
         }
 
+        function buildAccountShareMessage(acc) {
+            const rankLabel = formatHighRankLabel(acc.rank);
+            const formattedPrice = Number(acc.price).toLocaleString();
+            const highlightsText = (acc.highlights && acc.highlights.length > 0)
+                ? acc.highlights.join(', ')
+                : '-';
+            const descText = acc.description ? `\n📝 အသေးစိတ်: ${acc.description}` : '';
+
+            return [
+                `🎮 RINA SHOP 24/7 - Account Info`,
+                `━━━━━━━━━━━━━━`,
+                `📌 Account: ${acc.title}`,
+                `👑 Rank: ${rankLabel}`,
+                `👕 Skins: ${acc.skins} | 🦸 Heroes: ${acc.heroes}`,
+                `📊 Win Rate: ${acc.winrate || 'N/A'}`,
+                `💰 ဈေးနှုန်း: ${formattedPrice} MMK`,
+                `🌟 Highlights: ${highlightsText}${descText}`,
+                `━━━━━━━━━━━━━━`,
+                `ဒီ Account ကို ဝယ်ယူချင်လို့ပါ။`
+            ].join('\n');
+        }
+
+        window.shareAccountInfoToTg = async function(id) {
+            const acc = accounts.find(a => a.id === id);
+            if (!acc) return;
+
+            const telegramUser = cleanTelegramUsername(acc.telegram);
+            const shareText = buildAccountShareMessage(acc);
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(shareText);
+                } catch (_) {
+                    // Ignore clipboard permission errors on restricted contexts
+                }
+            }
+
+            const tgUrl = `https://t.me/${telegramUser}?text=${encodeURIComponent(shareText)}`;
+            window.open(tgUrl, '_blank', 'noopener,noreferrer');
+            showToast('Account Info ကို Copy ကူးပြီး Telegram သို့ ပို့ရန် ဖွင့်လိုက်ပါပြီ', 'success');
+        };
+
         function compressSingleFile(file) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -2404,10 +2446,15 @@
                             </button>
                         ` : `
                             <a href="${tgLink}" target="_blank" rel="noopener noreferrer" 
-                                class="w-full py-3.5 rounded-xl gold-gradient-btn text-black font-extrabold text-sm text-center shadow-lg flex items-center justify-center gap-2">
+                                class="w-full sm:flex-1 py-3.5 rounded-xl gold-gradient-btn text-black font-extrabold text-sm text-center shadow-lg flex items-center justify-center gap-2">
                                 <i class="fa-brands fa-telegram text-base"></i>
                                 <span>Telegram ဖြင့် တိုက်ရိုက် ဝယ်ယူမည်</span>
                             </a>
+                            <button type="button" onclick="shareAccountInfoToTg('${acc.id}')"
+                                class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 font-extrabold text-sm text-center flex items-center justify-center gap-2 cursor-pointer transition-all">
+                                <i class="fa-solid fa-share-nodes"></i>
+                                <span>Share info to TG</span>
+                            </button>
                         `}
                     </div>
                 </div>
