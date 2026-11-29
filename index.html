@@ -223,15 +223,15 @@
         /* Lucky Wheel Pointer Arrow */
         .wheel-pointer {
             position: absolute;
-            top: 2px;
+            top: 0px;
             left: 50%;
             transform: translateX(-50%);
             width: 0;
             height: 0;
-            border-left: 16px solid transparent;
-            border-right: 16px solid transparent;
-            border-top: 30px solid #fbbf24;
-            filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.8));
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 28px solid #f0d77d;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
             z-index: 30;
         }
     </style>
@@ -431,14 +431,14 @@
                         Lucky Wheel ကံစမ်းမဲ လှည့်ရန်
                     </h2>
                     <p class="text-xs sm:text-sm text-gray-400 mt-1">
-                        Rina ပေးထားသောCodeကိုထည့်ပြီ Spin လှည့်ပါ
+                        ဘီးကို လှည့်ပြီးနောက် အောက်ဘက်တွင် Spin Code ထည့်၍ လှည့်ယူပါ
                     </p>
                 </div>
 
                 <!-- 1. WHEEL IN THE CENTER -->
-                <div class="relative w-72 sm:w-80 h-72 sm:h-80 mx-auto flex items-center justify-center pt-4">
+                <div class="relative w-72 sm:w-80 h-72 sm:h-80 mx-auto flex items-center justify-center pt-3">
                     <div class="wheel-pointer"></div>
-                    <canvas id="wheelCanvas" width="320" height="320" class="w-full h-full rounded-full border-4 border-amber-500/60 shadow-2xl coin-glow"></canvas>
+                    <canvas id="wheelCanvas" width="340" height="340" class="w-full h-full rounded-full shadow-2xl"></canvas>
                 </div>
 
                 <!-- 2. CODE INPUT & SPIN BUTTON BELOW WHEEL -->
@@ -1175,26 +1175,27 @@
         let spinCodesUnsubscribe = null;
         let isWheelSpinning = false;
 
+        // Styled wheel palette inspired by reference wheel (#1c2029, #8f6517, #0b0c10, #f5dc82)
         const WHEEL_PALETTE = [
-            { color: '#f59e0b', text: '#000000' },
-            { color: '#12141d', text: '#f59e0b' },
-            { color: '#d97706', text: '#ffffff' },
-            { color: '#1a1d2b', text: '#fbbf24' },
-            { color: '#b45309', text: '#ffffff' },
-            { color: '#0284c7', text: '#ffffff' },
-            { color: '#7c3aed', text: '#ffffff' },
-            { color: '#ffd700', text: '#000000' }
+            { color: '#1c2029', text: '#ffffff' },
+            { color: '#8f6517', text: '#ffffff' },
+            { color: '#0b0c10', text: '#e6c666' },
+            { color: '#f5dc82', text: '#0b0c10' },
+            { color: '#1c2029', text: '#f5dc82' },
+            { color: '#8f6517', text: '#fffbeb' },
+            { color: '#0b0c10', text: '#ffffff' },
+            { color: '#f5dc82', text: '#12141d' }
         ];
 
         const DEFAULT_WHEEL_PRIZES = [
-            { id: 'w-1000', label: '1,000 ကျပ်', chance: 30 },
-            { id: 'w-2000', label: '2,000 ကျပ်', chance: 25 },
-            { id: 'w-2500', label: '2,500 ကျပ်', chance: 15 },
-            { id: 'w-3000', label: '3,000 ကျပ်', chance: 12 },
-            { id: 'w-5000', label: '5,000 ကျပ်', chance: 8 },
-            { id: 'w-50dia', label: '50 Dia', chance: 5 },
-            { id: 'w-2x', label: '2x (၂ ဆ)', chance: 4 },
-            { id: 'w-weekly', label: '1 Weekly Pass', chance: 1 }
+            { id: 'w-5off', label: '5% OFF', chance: 15 },
+            { id: 'w-500dia', label: '500 Dia', chance: 5 },
+            { id: 'w-weekly', label: 'Weekly Pass', chance: 5 },
+            { id: 'w-50dia', label: '50 Dia', chance: 15 },
+            { id: 'w-10off', label: '10% OFF', chance: 10 },
+            { id: 'w-100dia', label: '100 Dia', chance: 15 },
+            { id: 'w-betterluck', label: 'Better Luck', chance: 25 },
+            { id: 'w-250dia', label: '250 Dia', chance: 10 }
         ].map((item, idx) => ({
             ...item,
             color: WHEEL_PALETTE[idx % WHEEL_PALETTE.length].color,
@@ -1219,8 +1220,8 @@
                     id: String(item.id || `wp-${idx}-${Date.now()}`),
                     label,
                     chance: Number.isNaN(numChance) || numChance < 0 ? 0 : numChance,
-                    color: item.color || pal.color,
-                    text: item.text || pal.text
+                    color: pal.color,
+                    text: pal.text
                 });
             });
             return normalized.length > 0 ? normalized : DEFAULT_WHEEL_PRIZES.map(p => ({ ...p }));
@@ -1231,8 +1232,8 @@
                 const pal = WHEEL_PALETTE[idx % WHEEL_PALETTE.length];
                 return {
                     ...p,
-                    color: p.color || pal.color,
-                    text: p.text || pal.text
+                    color: pal.color,
+                    text: pal.text
                 };
             });
         }
@@ -1257,7 +1258,14 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const cx = canvas.width / 2;
             const cy = canvas.height / 2;
-            const radius = cx - 8;
+            const outerRimRadius = cx - 4;
+            const wheelRadius = outerRimRadius - 6;
+
+            // Outer gold rim
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerRimRadius, 0, 2 * Math.PI);
+            ctx.fillStyle = '#8f6517';
+            ctx.fill();
 
             ctx.save();
             ctx.translate(cx, cy);
@@ -1265,39 +1273,42 @@
 
             for (let i = 0; i < numSlices; i++) {
                 const slice = wheelPrizes[i] || DEFAULT_WHEEL_PRIZES[i % DEFAULT_WHEEL_PRIZES.length];
+                const pal = WHEEL_PALETTE[i % WHEEL_PALETTE.length];
                 const startAngle = i * sliceAngle;
+
                 ctx.beginPath();
                 ctx.moveTo(0, 0);
-                ctx.arc(0, 0, radius, startAngle, startAngle + sliceAngle);
-                ctx.fillStyle = slice.color;
+                ctx.arc(0, 0, wheelRadius, startAngle, startAngle + sliceAngle);
+                ctx.closePath();
+                ctx.fillStyle = pal.color;
                 ctx.fill();
-                ctx.lineWidth = 1.5;
-                ctx.strokeStyle = '#232736';
-                ctx.stroke();
 
+                // Radial label aligned cleanly toward outer edge
+                const midAngle = startAngle + sliceAngle / 2;
                 ctx.save();
-                ctx.rotate(startAngle + sliceAngle / 2);
-                ctx.textAlign = 'right';
-                ctx.fillStyle = slice.text;
-                ctx.font = 'bold 12px sans-serif';
-                ctx.fillText(slice.label, radius - 14, 4);
+                ctx.rotate(midAngle);
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = pal.text;
+                const fontSize = numSlices > 10 ? 11 : 13;
+                ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", "Padauk", sans-serif`;
+                const textRadius = wheelRadius * 0.62;
+                ctx.fillText(slice.label, textRadius, 0);
                 ctx.restore();
             }
 
             ctx.restore();
 
+            // Center gold ring + dark hub
             ctx.beginPath();
-            ctx.arc(cx, cy, 24, 0, 2 * Math.PI);
-            ctx.fillStyle = '#0a0b0e';
+            ctx.arc(cx, cy, 27, 0, 2 * Math.PI);
+            ctx.fillStyle = '#e6c666';
             ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = '#fbbf24';
-            ctx.stroke();
 
-            ctx.fillStyle = '#f59e0b';
-            ctx.font = 'bold 10px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('RINA', cx, cy + 3.5);
+            ctx.beginPath();
+            ctx.arc(cx, cy, 19, 0, 2 * Math.PI);
+            ctx.fillStyle = '#0b0c10';
+            ctx.fill();
         }
 
         function pickPrizeIndexByProbability() {
