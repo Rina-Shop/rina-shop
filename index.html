@@ -288,82 +288,79 @@
     </header>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6 sm:space-y-8">
 
         <!-- ENTRY GATEWAY / SPLASH VIEW -->
-        <section id="entryGateway" class="py-6 sm:py-10 flex flex-col items-center justify-center gap-6">
+        <section id="entryGateway" class="py-4 sm:py-10 flex flex-col items-center justify-center gap-5 sm:gap-6">
             <!-- COMPACT LUCKY WHEEL ENTRY CARD -->
-            <div class="w-full max-w-2xl rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-transparent px-4 py-3.5 flex items-center justify-between gap-3 shadow-lg">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 text-lg flex-shrink-0 coin-glow">
+            <div class="w-full max-w-2xl rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-transparent px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 shadow-lg">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 text-base sm:text-lg flex-shrink-0 coin-glow">
                         <i class="fa-solid fa-dharmachakra"></i>
                     </div>
                     <div class="min-w-0">
-                        <h3 class="text-sm font-extrabold gold-gradient-text font-display truncate">
+                        <h3 class="text-xs sm:text-sm font-extrabold gold-gradient-text font-display truncate">
                             အကောင့်ဝယ်ယူသူတိုင်း Lucky Wheel လှည့်ခွင့်ရရှိပါမည်
                         </h3>
-                        <p class="text-[11px] sm:text-xs text-gray-400 truncate">
-                           
-                        </p>
                     </div>
                 </div>
                 <button type="button" onclick="openLuckyWheelView()"
-                    class="px-4 py-2 rounded-xl gold-gradient-btn text-black font-extrabold text-xs shadow-md flex items-center gap-1.5 flex-shrink-0 cursor-pointer">
+                    class="px-3 sm:px-4 py-2 rounded-xl gold-gradient-btn text-black font-extrabold text-[11px] sm:text-xs shadow-md flex items-center gap-1 flex-shrink-0 cursor-pointer">
                     <span>Lucky Wheel လှည့်ရန်</span>
-                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                    <i class="fa-solid fa-arrow-right text-[10px] sm:text-[11px]"></i>
                 </button>
             </div>
 
             <!-- Card 1: Mobile Legend Accounts -->
-            <div class="splash-entry-card w-full max-w-2xl rounded-3xl hero-light-border p-6 sm:p-8 text-center space-y-6">
-                <div class="relative w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-amber-500/40 bg-darkbg shadow-xl">
+            <div class="splash-entry-card w-full max-w-2xl rounded-3xl hero-light-border p-4 sm:p-8 text-center space-y-4 sm:space-y-6">
+                <div class="relative w-full h-44 sm:h-64 rounded-2xl overflow-hidden border border-amber-500/40 bg-darkbg shadow-xl">
                     <img id="mlbbSplashImg" src="53129ee050d008e49b174d49e2e488e3.jpg" alt="Mobile Legends Account Banner"
                         onerror="if(!this.dataset.f1){this.dataset.f1=1;this.src='1000001942_2.jpg';}else if(!this.dataset.f2){this.dataset.f2=1;this.src='IMG_20261123_150211_100.jpg';}"
                         class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none"></div>
-                    <span class="absolute bottom-3 left-3 bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-sm">
+                    <span class="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] sm:text-[11px] font-bold px-2.5 sm:px-3 py-1 rounded-full backdrop-blur-sm">
                         <i class="fa-solid fa-gamepad mr-1"></i> MOBILE LEGENDS VIP CENTER
                     </span>
                 </div>
 
-                <div class="space-y-2">
-                    <h2 class="text-xl sm:text-2xl font-extrabold hero-vip-float font-display">
+                <div class="space-y-1.5 sm:space-y-2">
+                    <h2 class="text-lg sm:text-2xl font-extrabold hero-vip-float font-display">
                         Mobile Legend အကောင့်များကြည့်ရန်
                     </h2>
-                    <p class="text-xs sm:text-sm text-gray-400">
+                    <p class="text-[11px] sm:text-sm text-gray-400">
                         ရောင်းချရန် အသင့်ရှိသော Account စာရင်းများကို ကြည့်ရှုရန် အောက်ပါခလုတ်ကို နှိပ်ပါ
                     </p>
                 </div>
 
                 <div class="flex items-center justify-center pt-1">
                     <button type="button" onclick="enterStorefront()"
-                        class="w-full sm:w-auto px-6 py-3.5 rounded-2xl gold-gradient-btn text-black font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                        class="w-full sm:w-auto px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl gold-gradient-btn text-black font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                         <span>Mobile Legend အကောင့်များကြည့်ရန်</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Row of 2 Cards: MLBB Dia Prices & Star + TG Premium Prices -->
-            <div class="w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Row of 2 Cards: MLBB Dia Prices & Star + TG Premium Prices (2 columns on mobile too) -->
+            <div class="w-full max-w-2xl grid grid-cols-2 gap-3 sm:gap-6">
                 <!-- Card 2: MLBB Dia Prices -->
-                <div class="splash-entry-card w-full rounded-3xl hero-light-border p-5 sm:p-6 text-center space-y-5 flex flex-col justify-between">
-                    <div class="space-y-4">
-                        <div class="relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden border border-amber-500/40 bg-darkbg shadow-xl">
+                <div class="splash-entry-card w-full rounded-2xl sm:rounded-3xl hero-light-border p-3 sm:p-6 text-center space-y-3 sm:space-y-5 flex flex-col justify-between">
+                    <div class="space-y-2.5 sm:space-y-4">
+                        <div class="relative w-full h-28 sm:h-48 rounded-xl sm:rounded-2xl overflow-hidden border border-amber-500/40 bg-darkbg shadow-xl">
                             <img id="diaSplashImg" src="IMG_20261124_210316.jpg?v=3" alt="MLBB Diamond Top-Up Banner"
                                 onerror="if(!this.dataset.f1){this.dataset.f1=1;this.src='1000001941_2.jpg';}else if(!this.dataset.f2){this.dataset.f2=1;this.src='IMG_20261123_150211_100.jpg';}"
                                 class="w-full h-full object-cover object-top">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"></div>
-                            <span class="absolute bottom-2.5 left-2.5 bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">
-                                <i class="fa-regular fa-gem mr-1"></i> MLBB DIAMOND TOP-UP
+                            <span class="absolute bottom-1.5 left-1.5 sm:bottom-2.5 sm:left-2.5 bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[8px] sm:text-[10px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full backdrop-blur-sm truncate max-w-[92%]">
+                                <i class="fa-regular fa-gem mr-0.5"></i> MLBB DIAMOND TOP-UP
                             </span>
                         </div>
 
-                        <div class="space-y-1.5">
-                            <h3 class="text-lg sm:text-xl font-extrabold hero-vip-float font-display">
+                        <div class="space-y-1">
+                            <h3 class="text-xs sm:text-xl font-extrabold hero-vip-float font-display leading-snug">
                                 MLBB Diamond ဈေးနှုန်းများ
                             </h3>
-                            <p class="text-xs text-gray-400">
+                            <p class="text-[10px] sm:text-xs text-gray-400 line-clamp-2">
                                 Weekly Pass နှင့် Diamond Package ဈေးနှုန်းများကို ကြည့်ရှုရန်
                             </p>
                         </div>
@@ -371,31 +368,31 @@
 
                     <div class="flex items-center justify-center pt-1">
                         <button type="button" onclick="openDiaPricesView()"
-                            class="w-full px-5 py-3 rounded-2xl gold-gradient-btn text-black font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                            class="w-full px-2.5 sm:px-5 py-2 sm:py-3 rounded-xl sm:rounded-2xl gold-gradient-btn text-black font-extrabold text-[10px] sm:text-sm shadow-lg flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-regular fa-gem"></i>
-                            <span>Mlbb Dia ဈေးကြည့်ရန်</span>
+                            <span class="truncate">Mlbb Dia ဈေးကြည့်ရန်</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Card 3: Star & TG Premium Prices -->
-                <div class="splash-entry-card w-full rounded-3xl hero-light-border p-5 sm:p-6 text-center space-y-5 flex flex-col justify-between">
-                    <div class="space-y-4">
-                        <div class="relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden border border-amber-500/40 bg-darkbg shadow-xl">
+                <div class="splash-entry-card w-full rounded-2xl sm:rounded-3xl hero-light-border p-3 sm:p-6 text-center space-y-3 sm:space-y-5 flex flex-col justify-between">
+                    <div class="space-y-2.5 sm:space-y-4">
+                        <div class="relative w-full h-28 sm:h-48 rounded-xl sm:rounded-2xl overflow-hidden border border-amber-500/40 bg-darkbg shadow-xl">
                             <img id="tgSplashImg" src="Glossy Telegram Cosmic Icons.png" alt="Glossy Telegram Cosmic Icons"
                                 onerror="if(!this.dataset.f1){this.dataset.f1=1;this.src='Glossy%20Telegram%20Cosmic%20Icons.png';}else if(!this.dataset.f2){this.dataset.f2=1;this.src='Glossy%20Telegram%20Cosmic%20Icons.jpg';}else if(!this.dataset.f3){this.dataset.f3=1;this.src='IMG_20261123_150211_100.jpg';}"
                                 class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"></div>
-                            <span class="absolute bottom-2.5 left-2.5 bg-sky-500/20 text-sky-300 border border-sky-400/40 text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">
-                                <i class="fa-brands fa-telegram mr-1"></i> STAR &amp; TG PREMIUM
+                            <span class="absolute bottom-1.5 left-1.5 sm:bottom-2.5 sm:left-2.5 bg-sky-500/20 text-sky-300 border border-sky-400/40 text-[8px] sm:text-[10px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full backdrop-blur-sm truncate max-w-[92%]">
+                                <i class="fa-brands fa-telegram mr-0.5"></i> STAR &amp; TG PREMIUM
                             </span>
                         </div>
 
-                        <div class="space-y-1.5">
-                            <h3 class="text-lg sm:text-xl font-extrabold hero-vip-float font-display">
+                        <div class="space-y-1">
+                            <h3 class="text-xs sm:text-xl font-extrabold hero-vip-float font-display leading-snug">
                                 Star နှင့် TG Premium ဈေးနှုန်းများ
                             </h3>
-                            <p class="text-xs text-gray-400">
+                            <p class="text-[10px] sm:text-xs text-gray-400 line-clamp-2">
                                 Telegram Star နှင့် Gift Plan ဈေးနှုန်းများကို ကြည့်ရှုရန်
                             </p>
                         </div>
@@ -403,9 +400,9 @@
 
                     <div class="flex items-center justify-center pt-1">
                         <button type="button" onclick="openTgStarPremiumView()"
-                            class="w-full px-5 py-3 rounded-2xl gold-gradient-btn text-black font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                            class="w-full px-2.5 sm:px-5 py-2 sm:py-3 rounded-xl sm:rounded-2xl gold-gradient-btn text-black font-extrabold text-[10px] sm:text-sm shadow-lg flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-star"></i>
-                            <span>Star နှင့် TG Premium ဈေးကြည့်ရန်</span>
+                            <span class="truncate">Star &amp; TG ဈေးကြည့်ရန်</span>
                         </button>
                     </div>
                 </div>
@@ -559,19 +556,19 @@
         </section>
 
         <!-- STOREFRONT VIEW (HIDDEN UNTIL CLICKED) -->
-        <div id="storefrontContent" class="hidden space-y-8">
+        <div id="storefrontContent" class="hidden space-y-6 sm:space-y-8">
 
         <!-- HERO BANNER WITH BACK TO ENTRY GATEWAY BUTTON -->
-        <div class="relative rounded-3xl overflow-hidden hero-light-border p-6 sm:p-8 md:p-10">
+        <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden hero-light-border p-4 sm:p-8 md:p-10">
             <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div class="max-w-3xl">
-                    <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-relaxed hero-vip-float font-display">
+                    <h2 class="text-base sm:text-2xl md:text-3xl font-extrabold leading-relaxed hero-vip-float font-display">
                         Rina ရောင်းချပေးသောအကောင့်များကို စိတ်ချယုံကြည်စွာ ဝယ်ယူနိုင်ပါသည်
                     </h2>
                 </div>
                 <button type="button" onclick="showEntryGateway()"
-                    class="self-start sm:self-center flex-shrink-0 px-4 py-2.5 rounded-xl bg-darkinput hover:bg-amber-500/15 text-amber-300 border border-amber-500/45 text-xs font-bold flex items-center gap-2 cursor-pointer transition-all">
+                    class="self-start sm:self-center flex-shrink-0 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-darkinput hover:bg-amber-500/15 text-amber-300 border border-amber-500/45 text-[11px] sm:text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all">
                     <i class="fa-solid fa-arrow-left"></i>
                     <span>အစစာမျက်နှာသို့</span>
                 </button>
@@ -579,26 +576,26 @@
         </div>
 
         <!-- FILTER & SORT CONTROLS -->
-        <section class="space-y-4">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <section class="space-y-3 sm:space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
                 
                 <!-- High Rank Category Tabs -->
-                <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none text-xs font-semibold">
-                    <button onclick="setFilter('ALL')" id="tab-ALL" class="filter-btn px-4 py-2.5 rounded-xl bg-amber-500 text-black font-bold border border-amber-400 shadow-md transition-all whitespace-nowrap">
-                        <i class="fa-solid fa-layer-group mr-1.5"></i> အားလုံး (All)
+                <div class="flex items-center gap-2 overflow-x-auto pb-1.5 md:pb-0 scrollbar-none text-[11px] sm:text-xs font-semibold">
+                    <button onclick="setFilter('ALL')" id="tab-ALL" class="filter-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-amber-500 text-black font-bold border border-amber-400 shadow-md transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-layer-group mr-1"></i> အားလုံး (All)
                     </button>
-                    <button onclick="setFilter('High Rank')" id="tab-HighRank" class="filter-btn px-4 py-2.5 rounded-xl bg-darkcard text-gray-300 hover:text-white border border-darkborder hover:border-amber-500/50 transition-all whitespace-nowrap">
-                        <i class="fa-solid fa-crown text-amber-400 mr-1.5"></i> High Rank
+                    <button onclick="setFilter('High Rank')" id="tab-HighRank" class="filter-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-darkcard text-gray-300 hover:text-white border border-darkborder hover:border-amber-500/50 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-crown text-amber-400 mr-1"></i> High Rank
                     </button>
-                    <button onclick="setFilter('AVAILABLE_ONLY')" id="tab-Available" class="filter-btn px-4 py-2.5 rounded-xl bg-darkcard text-gray-300 hover:text-emerald-400 border border-darkborder hover:border-emerald-500/50 transition-all whitespace-nowrap">
-                        <i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> ဝယ်ယူနိုင်သည်များ (Available)
+                    <button onclick="setFilter('AVAILABLE_ONLY')" id="tab-Available" class="filter-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-darkcard text-gray-300 hover:text-emerald-400 border border-darkborder hover:border-emerald-500/50 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> ဝယ်ယူနိုင်သည်များ (Available)
                     </button>
                 </div>
 
                 <!-- Sort Selector -->
-                <div class="flex items-center gap-2 text-xs self-end md:self-auto">
+                <div class="flex items-center gap-2 text-[11px] sm:text-xs self-end md:self-auto">
                     <span class="text-gray-400">စီမည်:</span>
-                    <select id="sortSelect" onchange="filterAccounts()" class="bg-darkcard border border-darkborder text-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
+                    <select id="sortSelect" onchange="filterAccounts()" class="bg-darkcard border border-darkborder text-gray-200 rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 focus:outline-none focus:border-amber-500">
                         <option value="newest">အသစ်ဆုံး (Newest First)</option>
                         <option value="price-low">ဈေးနှုန်း: နည်းမှ အများ</option>
                         <option value="price-high">ဈေးနှုန်း: အများမှ နည်း</option>
@@ -607,8 +604,8 @@
             </div>
         </section>
 
-        <!-- ACCOUNT CARDS GRID -->
-        <section id="accountGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- ACCOUNT CARDS GRID (2 columns on mobile like reference image 3) -->
+        <section id="accountGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             <div class="col-span-full text-center py-12 text-gray-400 text-xs">
                 <i class="fa-solid fa-spinner fa-spin text-amber-400 text-lg mr-2"></i> Accounts စာရင်း ရယူနေပါသည်...
             </div>
@@ -2637,68 +2634,68 @@
                 const formattedPrice = Number(acc.price).toLocaleString();
 
                 return `
-                    <div class="group bg-darkcard border border-darkborder hover:border-amber-500/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-amber-500/10 flex flex-col">
-                        <div class="relative h-48 sm:h-52 bg-darkbg overflow-hidden cursor-pointer" onclick="openAccountDetails('${acc.id}')">
+                    <div class="group bg-darkcard border border-darkborder hover:border-amber-500/50 rounded-xl sm:rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-amber-500/10 flex flex-col">
+                        <div class="relative h-28 sm:h-52 bg-darkbg overflow-hidden cursor-pointer" onclick="openAccountDetails('${acc.id}')">
                             <img src="${mainImg}" alt="${acc.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             
-                            <div class="absolute top-3 left-3 z-10 flex gap-2">
+                            <div class="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 z-10 flex gap-1">
                                 ${isSold 
-                                    ? `<span class="bg-red-600/90 text-white text-[10px] font-black px-2.5 py-1 rounded-lg uppercase tracking-wider backdrop-blur-sm"><i class="fa-solid fa-ban mr-1"></i> Sold Out</span>`
-                                    : `<span class="bg-emerald-500/90 text-black text-[10px] font-black px-2.5 py-1 rounded-lg uppercase tracking-wider backdrop-blur-sm"><i class="fa-solid fa-check mr-1"></i> Available</span>`
+                                    ? `<span class="bg-red-600/90 text-white text-[8px] sm:text-[10px] font-black px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg uppercase tracking-wider backdrop-blur-sm"><i class="fa-solid fa-ban mr-0.5"></i> Sold Out</span>`
+                                    : `<span class="bg-emerald-500/90 text-black text-[8px] sm:text-[10px] font-black px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg uppercase tracking-wider backdrop-blur-sm"><i class="fa-solid fa-check mr-0.5"></i> Available</span>`
                                 }
                             </div>
 
-                            <div class="absolute top-3 right-3 z-10">
-                                <span class="${rankBadgeColor} border text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-sm">
+                            <div class="absolute top-1.5 right-1.5 sm:top-3 sm:right-3 z-10 max-w-[46%]">
+                                <span class="${rankBadgeColor} border text-[8px] sm:text-[11px] font-bold px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg backdrop-blur-sm truncate block">
                                     ${rankLabel}
                                 </span>
                             </div>
 
-                            <div class="absolute bottom-3 right-3 z-10 bg-black/70 text-gray-300 text-[10px] font-semibold px-2 py-0.5 rounded-md backdrop-blur-sm flex items-center gap-1">
+                            <div class="absolute bottom-1.5 right-1.5 sm:bottom-3 sm:right-3 z-10 bg-black/70 text-gray-300 text-[8px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded-md backdrop-blur-sm flex items-center gap-1">
                                 <i class="fa-solid fa-image"></i> ${acc.images ? acc.images.length : 1}
                             </div>
                         </div>
 
-                        <div class="p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-4">
-                            <div class="space-y-2">
-                                <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-1 cursor-pointer" onclick="openAccountDetails('${acc.id}')">
+                        <div class="p-2.5 sm:p-5 flex-grow flex flex-col justify-between space-y-2.5 sm:space-y-4">
+                            <div class="space-y-1.5 sm:space-y-2">
+                                <h3 class="text-xs sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-1 cursor-pointer" onclick="openAccountDetails('${acc.id}')">
                                     ${acc.title}
                                 </h3>
 
-                                <div class="grid grid-cols-3 gap-1 bg-darkbg p-2 rounded-xl text-center text-xs border border-darkborder">
+                                <div class="grid grid-cols-3 gap-0.5 sm:gap-1 bg-darkbg p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-center text-[10px] sm:text-xs border border-darkborder">
                                     <div>
-                                        <p class="text-[10px] text-gray-400 uppercase">Skins</p>
+                                        <p class="text-[7px] sm:text-[10px] text-gray-400 uppercase">Skins</p>
                                         <p class="font-extrabold text-amber-400">${acc.skins}</p>
                                     </div>
                                     <div>
-                                        <p class="text-[10px] text-gray-400 uppercase">Heroes</p>
+                                        <p class="text-[7px] sm:text-[10px] text-gray-400 uppercase">Heroes</p>
                                         <p class="font-extrabold text-gray-200">${acc.heroes}</p>
                                     </div>
                                     <div>
-                                        <p class="text-[10px] text-gray-400 uppercase">Win Rate</p>
+                                        <p class="text-[7px] sm:text-[10px] text-gray-400 uppercase">Win Rate</p>
                                         <p class="font-extrabold text-emerald-400">${acc.winrate || 'N/A'}</p>
                                     </div>
                                 </div>
 
-                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                <div class="flex flex-wrap gap-1 pt-0.5">
                                     ${(acc.highlights || []).slice(0, 3).map(hl => `
-                                        <span class="bg-amber-500/10 text-amber-300 text-[10px] px-2 py-0.5 rounded-md border border-amber-500/20 font-medium">
-                                            <i class="fa-solid fa-gem text-[9px] mr-1 text-amber-400"></i>${hl}
+                                        <span class="bg-amber-500/10 text-amber-300 text-[8px] sm:text-[10px] px-1.5 py-0.5 rounded border border-amber-500/20 font-medium truncate max-w-full">
+                                            <i class="fa-solid fa-gem text-[7px] sm:text-[9px] mr-0.5 text-amber-400"></i>${hl}
                                         </span>
                                     `).join('')}
                                 </div>
                             </div>
 
-                            <div class="pt-3 border-t border-darkborder flex items-center justify-between gap-2">
+                            <div class="pt-2 sm:pt-3 border-t border-darkborder flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
                                 <div>
-                                    <p class="text-[10px] text-gray-400 uppercase font-medium">ဈေးနှုန်း (Price)</p>
-                                    <p class="text-base sm:text-lg font-black text-amber-400 gold-gradient-text">${formattedPrice} <span class="text-xs font-bold text-amber-500">MMK</span></p>
+                                    <p class="text-[8px] sm:text-[10px] text-gray-400 uppercase font-medium">ဈေးနှုန်း (Price)</p>
+                                    <p class="text-xs sm:text-lg font-black text-amber-400 gold-gradient-text">${formattedPrice} <span class="text-[9px] sm:text-xs font-bold text-amber-500">MMK</span></p>
                                 </div>
 
                                 <button onclick="openAccountDetails('${acc.id}')" 
-                                    class="px-3.5 py-2 rounded-xl ${isSold ? 'bg-gray-800 text-gray-400 cursor-not-allowed' : 'gold-gradient-btn text-black font-extrabold'} text-xs shadow-md transition-all flex items-center gap-1.5">
+                                    class="w-full sm:w-auto px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl ${isSold ? 'bg-gray-800 text-gray-400 cursor-not-allowed' : 'gold-gradient-btn text-black font-extrabold'} text-[10px] sm:text-xs shadow-md transition-all flex items-center justify-center gap-1">
                                     <span>${isSold ? 'အသေးစိတ်' : 'info အစုံကြည့်ရန်'}</span>
-                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                    <i class="fa-solid fa-chevron-right text-[8px] sm:text-[10px]"></i>
                                 </button>
                             </div>
                         </div>
@@ -2711,7 +2708,7 @@
             activeFilter = filterType;
             
             document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.className = 'filter-btn px-4 py-2.5 rounded-xl bg-darkcard text-gray-300 hover:text-white border border-darkborder hover:border-amber-500/50 transition-all whitespace-nowrap';
+                btn.className = 'filter-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-darkcard text-gray-300 hover:text-white border border-darkborder hover:border-amber-500/50 transition-all whitespace-nowrap';
             });
 
             let activeBtnId = 'tab-ALL';
@@ -2720,7 +2717,7 @@
 
             const activeBtn = document.getElementById(activeBtnId);
             if (activeBtn) {
-                activeBtn.className = 'filter-btn px-4 py-2.5 rounded-xl bg-amber-500 text-black font-bold border border-amber-400 shadow-md transition-all whitespace-nowrap';
+                activeBtn.className = 'filter-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-amber-500 text-black font-bold border border-amber-400 shadow-md transition-all whitespace-nowrap';
             }
 
             renderAccounts();
@@ -3327,4 +3324,4 @@
         };
     </script>
 </body>
-    </html>
+</html>
