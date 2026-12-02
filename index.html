@@ -1331,7 +1331,26 @@
                 return;
             }
 
-            const matchedCode = spinCodes.find(c => String(c.code || '').toUpperCase() === enteredCode);
+            startSpinCodesSync();
+
+            let candidateCodes = spinCodes;
+            let matchedCode = candidateCodes.find(c => String(c.code || '').trim().toUpperCase() === enteredCode);
+
+            if (!matchedCode) {
+                try {
+                    const snap = await getDocs(spinCodesCol);
+                    const freshList = [];
+                    snap.forEach(d => freshList.push({ id: d.id, ...d.data() }));
+                    if (freshList.length > 0) {
+                        spinCodes = freshList;
+                        candidateCodes = freshList;
+                        matchedCode = candidateCodes.find(c => String(c.code || '').trim().toUpperCase() === enteredCode);
+                    }
+                } catch (fetchErr) {
+                    console.error("Spin code direct fetch error:", fetchErr);
+                }
+            }
+
             if (!matchedCode) {
                 showToast('မှန်ကန်သော Spin Code မဟုတ်ပါ', 'error');
                 return;
@@ -1400,6 +1419,7 @@
         };
 
         window.openLuckyWheelView = function() {
+            startSpinCodesSync();
             const gateway = document.getElementById('entryGateway');
             const storefront = document.getElementById('storefrontContent');
             const diaSection = document.getElementById('diaPricesSection');
@@ -1441,18 +1461,24 @@
                 const list = [];
                 snap.forEach(d => list.push({ id: d.id, ...d.data() }));
                 spinCodes = list;
-                renderSpinCodesTable();
+                if (currentAdminUser) {
+                    renderSpinCodesTable();
+                }
             }, () => {
-                renderSpinCodesTable();
+                onSnapshot(spinCodesCol, (snap) => {
+                    const list = [];
+                    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    spinCodes = list;
+                    if (currentAdminUser) {
+                        renderSpinCodesTable();
+                    }
+                }, (err) => {
+                    console.error("Spin codes sync error:", err);
+                });
             });
         }
 
         function stopSpinCodesSync() {
-            if (spinCodesUnsubscribe) {
-                spinCodesUnsubscribe();
-                spinCodesUnsubscribe = null;
-            }
-            spinCodes = [];
             renderSpinCodesTable();
         }
 
@@ -1992,6 +2018,7 @@
                     resetDraftFromWheelPrizes();
                     renderPrizeProbInputs();
                     startSpinCodesSync();
+                    renderSpinCodesTable();
                     startVisitorLogsSync();
                 } else {
                     stopVisitorLogsSync();
@@ -2579,6 +2606,7 @@
             initDiaPricesSync();
             initTgPricesSync();
             initWheelSettingsSync();
+            startSpinCodesSync();
             initAuthSync();
         });
 
@@ -2940,6 +2968,7 @@
                 resetDraftFromWheelPrizes();
                 renderPrizeProbInputs();
                 startSpinCodesSync();
+                renderSpinCodesTable();
                 startVisitorLogsSync();
             } else {
                 document.getElementById('adminLoginView').classList.remove('hidden');
