@@ -1284,6 +1284,94 @@
         let spinCodes = [];
         let spinCodesUnsubscribe = null;
         let isWheelSpinning = false;
+        let currentAppView = 'home';
+        let isHandlingPopState = false;
+
+        // Back button / Browser History support for in-app views
+        const VIEW_HASH_MAP = {
+            home: '#home',
+            accounts: '#accounts',
+            dia: '#dia',
+            tg: '#tg',
+            wheel: '#wheel'
+        };
+
+        function resolveViewFromHash(hashStr) {
+            const clean = String(hashStr || '').replace(/^#/, '').toLowerCase();
+            if (clean === 'accounts') return 'accounts';
+            if (clean === 'dia') return 'dia';
+            if (clean === 'tg' || clean === 'star-tg') return 'tg';
+            if (clean === 'wheel' || clean === 'lucky-wheel') return 'wheel';
+            return 'home';
+        }
+
+        function pushViewHistoryState(viewKey) {
+            if (isHandlingPopState) return;
+            const targetHash = VIEW_HASH_MAP[viewKey] || '#home';
+            const currentStateView = window.history.state && window.history.state.rinaView;
+            if (currentStateView === viewKey && window.location.hash === targetHash) {
+                return;
+            }
+            try {
+                const nextUrl = `${window.location.pathname}${window.location.search}${targetHash}`;
+                window.history.pushState({ rinaView: viewKey }, '', nextUrl);
+            } catch (_) {
+                // Fallback if pushState is restricted
+            }
+        }
+
+        function applyViewState(viewKey) {
+            currentAppView = viewKey;
+            const gateway = document.getElementById('entryGateway');
+            const storefront = document.getElementById('storefrontContent');
+            const diaSection = document.getElementById('diaPricesSection');
+            const tgSection = document.getElementById('tgStarPremiumSection');
+            const wheelSection = document.getElementById('luckyWheelSection');
+
+            if (gateway) gateway.classList.add('hidden');
+            if (storefront) storefront.classList.add('hidden');
+            if (diaSection) diaSection.classList.add('hidden');
+            if (tgSection) tgSection.classList.add('hidden');
+            if (wheelSection) wheelSection.classList.add('hidden');
+
+            if (typeof window.setActiveGlassyTab === 'function') {
+                window.setActiveGlassyTab(viewKey);
+            }
+
+            if (viewKey === 'accounts') {
+                if (storefront) storefront.classList.remove('hidden');
+            } else if (viewKey === 'dia') {
+                if (diaSection) diaSection.classList.remove('hidden');
+                if (typeof renderDiaPricesView === 'function') renderDiaPricesView();
+            } else if (viewKey === 'tg') {
+                if (tgSection) tgSection.classList.remove('hidden');
+                if (typeof renderTgStarPremiumView === 'function') renderTgStarPremiumView();
+            } else if (viewKey === 'wheel') {
+                if (typeof startSpinCodesSync === 'function') startSpinCodesSync();
+                if (wheelSection) wheelSection.classList.remove('hidden');
+                if (typeof renderWheelLegend === 'function') renderWheelLegend();
+                if (typeof drawLuckyWheel === 'function') drawLuckyWheel(0);
+            } else {
+                currentAppView = 'home';
+                if (typeof window.setActiveGlassyTab === 'function') {
+                    window.setActiveGlassyTab('home');
+                }
+                if (gateway) gateway.classList.remove('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('popstate', (event) => {
+            isHandlingPopState = true;
+            try {
+                const stateView = event.state && event.state.rinaView;
+                const nextView = stateView || resolveViewFromHash(window.location.hash);
+                applyViewState(nextView);
+            } finally {
+                isHandlingPopState = false;
+            }
+        });
 
         // Glassy Navigation Tab Sync Helpers
         window.setActiveGlassyTab = function(tabKey) {
@@ -1560,21 +1648,8 @@
         };
 
         window.openLuckyWheelView = function() {
-            setActiveGlassyTab('wheel');
-            startSpinCodesSync();
-            const gateway = document.getElementById('entryGateway');
-            const storefront = document.getElementById('storefrontContent');
-            const diaSection = document.getElementById('diaPricesSection');
-            const tgSection = document.getElementById('tgStarPremiumSection');
-            const wheelSection = document.getElementById('luckyWheelSection');
-            if (gateway) gateway.classList.add('hidden');
-            if (storefront) storefront.classList.add('hidden');
-            if (diaSection) diaSection.classList.add('hidden');
-            if (tgSection) tgSection.classList.add('hidden');
-            if (wheelSection) wheelSection.classList.remove('hidden');
-            renderWheelLegend();
-            drawLuckyWheel(0);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            pushViewHistoryState('wheel');
+            applyViewState('wheel');
         };
 
         function initWheelSettingsSync() {
@@ -2577,35 +2652,13 @@
         }
 
         window.openDiaPricesView = function() {
-            setActiveGlassyTab('dia');
-            const gateway = document.getElementById('entryGateway');
-            const storefront = document.getElementById('storefrontContent');
-            const diaSection = document.getElementById('diaPricesSection');
-            const tgSection = document.getElementById('tgStarPremiumSection');
-            const wheelSection = document.getElementById('luckyWheelSection');
-            if (gateway) gateway.classList.add('hidden');
-            if (storefront) storefront.classList.add('hidden');
-            if (tgSection) tgSection.classList.add('hidden');
-            if (wheelSection) wheelSection.classList.add('hidden');
-            if (diaSection) diaSection.classList.remove('hidden');
-            renderDiaPricesView();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            pushViewHistoryState('dia');
+            applyViewState('dia');
         };
 
         window.openTgStarPremiumView = function() {
-            setActiveGlassyTab('tg');
-            const gateway = document.getElementById('entryGateway');
-            const storefront = document.getElementById('storefrontContent');
-            const diaSection = document.getElementById('diaPricesSection');
-            const tgSection = document.getElementById('tgStarPremiumSection');
-            const wheelSection = document.getElementById('luckyWheelSection');
-            if (gateway) gateway.classList.add('hidden');
-            if (storefront) storefront.classList.add('hidden');
-            if (diaSection) diaSection.classList.add('hidden');
-            if (wheelSection) wheelSection.classList.add('hidden');
-            if (tgSection) tgSection.classList.remove('hidden');
-            renderTgStarPremiumView();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            pushViewHistoryState('tg');
+            applyViewState('tg');
         };
 
         window.handleSaveDiaPrices = async function() {
@@ -2752,9 +2805,29 @@
             initWheelSettingsSync();
             startSpinCodesSync();
             initAuthSync();
+
+            const initialView = resolveViewFromHash(window.location.hash);
+            try {
+                window.history.replaceState(
+                    { rinaView: initialView },
+                    '',
+                    `${window.location.pathname}${window.location.search}${VIEW_HASH_MAP[initialView] || '#home'}`
+                );
+            } catch (_) {
+                // Ignore if history replaceState is restricted
+            }
+            applyViewState(initialView);
         });
 
-        window.addEventListener('hashchange', updateAdminVisibility);
+        window.addEventListener('hashchange', () => {
+            updateAdminVisibility();
+            if (!isHandlingPopState) {
+                const hashView = resolveViewFromHash(window.location.hash);
+                if (hashView !== currentAppView) {
+                    applyViewState(hashView);
+                }
+            }
+        });
 
         window.renderAccounts = function() {
             const grid = document.getElementById('accountGrid');
@@ -2897,33 +2970,13 @@
         window.filterAccountsMobile = function() { renderAccounts(); };
 
         window.enterStorefront = function() {
-            setActiveGlassyTab('accounts');
-            const gateway = document.getElementById('entryGateway');
-            const storefront = document.getElementById('storefrontContent');
-            const diaSection = document.getElementById('diaPricesSection');
-            const tgSection = document.getElementById('tgStarPremiumSection');
-            const wheelSection = document.getElementById('luckyWheelSection');
-            if (gateway) gateway.classList.add('hidden');
-            if (diaSection) diaSection.classList.add('hidden');
-            if (tgSection) tgSection.classList.add('hidden');
-            if (wheelSection) wheelSection.classList.add('hidden');
-            if (storefront) storefront.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            pushViewHistoryState('accounts');
+            applyViewState('accounts');
         };
 
         window.showEntryGateway = function() {
-            setActiveGlassyTab('home');
-            const gateway = document.getElementById('entryGateway');
-            const storefront = document.getElementById('storefrontContent');
-            const diaSection = document.getElementById('diaPricesSection');
-            const tgSection = document.getElementById('tgStarPremiumSection');
-            const wheelSection = document.getElementById('luckyWheelSection');
-            if (storefront) storefront.classList.add('hidden');
-            if (diaSection) diaSection.classList.add('hidden');
-            if (tgSection) tgSection.classList.add('hidden');
-            if (wheelSection) wheelSection.classList.add('hidden');
-            if (gateway) gateway.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            pushViewHistoryState('home');
+            applyViewState('home');
         };
 
         window.resetFilters = function() {
