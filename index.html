@@ -234,6 +234,75 @@
             filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
             z-index: 30;
         }
+
+        /* Glassy Navigation Tabs (RINA SHOP Gold Glass Style) */
+        .glass-nav-dock {
+            background: linear-gradient(180deg, rgba(28, 32, 43, 0.72) 0%, rgba(12, 14, 20, 0.86) 100%);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            box-shadow:
+                0 14px 35px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 rgba(255, 247, 178, 0.25);
+        }
+
+        .glass-nav-btn {
+            position: relative;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+        }
+
+        .glass-nav-btn::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0.4);
+            width: 44px;
+            height: 26px;
+            background: radial-gradient(ellipse at top, rgba(251, 191, 36, 0.55), rgba(245, 158, 11, 0.14) 60%, transparent 80%);
+            filter: blur(5px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-nav-btn::after {
+            content: "";
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 24px;
+            height: 2.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, #fff2a3, #fbbf24, transparent);
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.9);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-nav-btn.is-active {
+            color: #fcd34d;
+            transform: translateY(-2px);
+        }
+
+        .glass-nav-btn.is-active::before {
+            opacity: 1;
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .glass-nav-btn.is-active::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .glass-nav-icon-pill {
+            transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .glass-nav-btn.is-active .glass-nav-icon-pill {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: rgba(251, 191, 36, 0.5);
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-black">
@@ -623,8 +692,54 @@
         </div>
     </main>
 
+    <!-- GLASSY NAVIGATION TABS -->
+    <nav id="glassyNavBar" aria-label="Glassy Navigation"
+        class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-xl rounded-full px-2.5 sm:px-4 py-2 glass-nav-dock">
+        <div class="grid grid-cols-5 items-center gap-1">
+            <button type="button" id="gnav-home" onclick="navigateGlassyTab('home')"
+                class="glass-nav-btn is-active flex flex-col items-center justify-center gap-1 py-1 text-gray-400 hover:text-amber-300 cursor-pointer select-none">
+                <span class="glass-nav-icon-pill w-8 h-8 rounded-full border border-transparent flex items-center justify-center text-xs sm:text-sm">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+                <span class="text-[10px] font-bold tracking-wide">Home</span>
+            </button>
+
+            <button type="button" id="gnav-accounts" onclick="navigateGlassyTab('accounts')"
+                class="glass-nav-btn flex flex-col items-center justify-center gap-1 py-1 text-gray-400 hover:text-amber-300 cursor-pointer select-none">
+                <span class="glass-nav-icon-pill w-8 h-8 rounded-full border border-transparent flex items-center justify-center text-xs sm:text-sm">
+                    <i class="fa-solid fa-gamepad"></i>
+                </span>
+                <span class="text-[10px] font-bold tracking-wide">Accounts</span>
+            </button>
+
+            <button type="button" id="gnav-dia" onclick="navigateGlassyTab('dia')"
+                class="glass-nav-btn flex flex-col items-center justify-center gap-1 py-1 text-gray-400 hover:text-amber-300 cursor-pointer select-none">
+                <span class="glass-nav-icon-pill w-8 h-8 rounded-full border border-transparent flex items-center justify-center text-xs sm:text-sm">
+                    <i class="fa-regular fa-gem"></i>
+                </span>
+                <span class="text-[10px] font-bold tracking-wide">Dia</span>
+            </button>
+
+            <button type="button" id="gnav-tg" onclick="navigateGlassyTab('tg')"
+                class="glass-nav-btn flex flex-col items-center justify-center gap-1 py-1 text-gray-400 hover:text-amber-300 cursor-pointer select-none">
+                <span class="glass-nav-icon-pill w-8 h-8 rounded-full border border-transparent flex items-center justify-center text-xs sm:text-sm">
+                    <i class="fa-brands fa-telegram"></i>
+                </span>
+                <span class="text-[10px] font-bold tracking-wide">Star &amp; TG</span>
+            </button>
+
+            <button type="button" id="gnav-wheel" onclick="navigateGlassyTab('wheel')"
+                class="glass-nav-btn flex flex-col items-center justify-center gap-1 py-1 text-gray-400 hover:text-amber-300 cursor-pointer select-none">
+                <span class="glass-nav-icon-pill w-8 h-8 rounded-full border border-transparent flex items-center justify-center text-xs sm:text-sm">
+                    <i class="fa-solid fa-dharmachakra"></i>
+                </span>
+                <span class="text-[10px] font-bold tracking-wide">Wheel</span>
+            </button>
+        </div>
+    </nav>
+
     <!-- FOOTER -->
-    <footer class="mt-16 bg-darkcard border-t border-darkborder text-gray-400 py-10">
+    <footer class="mt-16 bg-darkcard border-t border-darkborder text-gray-400 pt-10 pb-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex items-center gap-3">
@@ -1119,7 +1234,7 @@
     </div>
 
     <!-- TOAST NOTIFICATION CONTAINER -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toastContainer" class="fixed bottom-24 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- FIREBASE SDK (MODULE) & APP LOGIC -->
     <script type="module">
@@ -1169,6 +1284,32 @@
         let spinCodes = [];
         let spinCodesUnsubscribe = null;
         let isWheelSpinning = false;
+
+        // Glassy Navigation Tab Sync Helpers
+        window.setActiveGlassyTab = function(tabKey) {
+            document.querySelectorAll('.glass-nav-btn').forEach(btn => {
+                btn.classList.remove('is-active');
+            });
+            const activeEl = document.getElementById(`gnav-${tabKey}`);
+            if (activeEl) {
+                activeEl.classList.add('is-active');
+            }
+        };
+
+        window.navigateGlassyTab = function(tabKey) {
+            setActiveGlassyTab(tabKey);
+            if (tabKey === 'home') {
+                window.showEntryGateway();
+            } else if (tabKey === 'accounts') {
+                window.enterStorefront();
+            } else if (tabKey === 'dia') {
+                window.openDiaPricesView();
+            } else if (tabKey === 'tg') {
+                window.openTgStarPremiumView();
+            } else if (tabKey === 'wheel') {
+                window.openLuckyWheelView();
+            }
+        };
 
         // Styled wheel palette inspired by reference wheel (#1c2029, #8f6517, #0b0c10, #f5dc82)
         const WHEEL_PALETTE = [
@@ -1419,6 +1560,7 @@
         };
 
         window.openLuckyWheelView = function() {
+            setActiveGlassyTab('wheel');
             startSpinCodesSync();
             const gateway = document.getElementById('entryGateway');
             const storefront = document.getElementById('storefrontContent');
@@ -2435,6 +2577,7 @@
         }
 
         window.openDiaPricesView = function() {
+            setActiveGlassyTab('dia');
             const gateway = document.getElementById('entryGateway');
             const storefront = document.getElementById('storefrontContent');
             const diaSection = document.getElementById('diaPricesSection');
@@ -2450,6 +2593,7 @@
         };
 
         window.openTgStarPremiumView = function() {
+            setActiveGlassyTab('tg');
             const gateway = document.getElementById('entryGateway');
             const storefront = document.getElementById('storefrontContent');
             const diaSection = document.getElementById('diaPricesSection');
@@ -2753,6 +2897,7 @@
         window.filterAccountsMobile = function() { renderAccounts(); };
 
         window.enterStorefront = function() {
+            setActiveGlassyTab('accounts');
             const gateway = document.getElementById('entryGateway');
             const storefront = document.getElementById('storefrontContent');
             const diaSection = document.getElementById('diaPricesSection');
@@ -2767,6 +2912,7 @@
         };
 
         window.showEntryGateway = function() {
+            setActiveGlassyTab('home');
             const gateway = document.getElementById('entryGateway');
             const storefront = document.getElementById('storefrontContent');
             const diaSection = document.getElementById('diaPricesSection');
